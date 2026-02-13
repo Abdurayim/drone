@@ -1,0 +1,153 @@
+═══════════════════════════════════════════════════════════
+  R911 DEPLOYMENT QUICK REFERENCE
+═══════════════════════════════════════════════════════════
+
+📦 FILES TO UPLOAD TO HOSTING:
+  ✅ app.js
+  ✅ startup.js
+  ✅ ecosystem.config.js
+  ✅ package.json
+  ✅ package-lock.json
+  ✅ .env (update with production values!)
+  ✅ config/
+  ✅ routes/
+  ✅ middleware/
+  ✅ views/
+  ✅ public/
+  ✅ logs/ (create empty folder)
+
+  ❌ node_modules/ (DON'T upload - install on server)
+  ❌ instance/*.db (create fresh on server)
+
+═══════════════════════════════════════════════════════════
+
+🔧 COMMANDS TO RUN ON HOSTING (via SSH):
+═══════════════════════════════════════════════════════════
+
+# 1. Navigate to your app folder
+cd /path/to/your/app
+# (e.g., cd public_html/r911 or cd /var/www/r911)
+
+# 2. Install dependencies
+npm install --production
+
+# 3. Start with PM2
+pm2 start ecosystem.config.js
+
+# Or simply:
+pm2 start startup.js --name r911
+
+# 4. Save PM2 configuration
+pm2 save
+
+# 5. Setup auto-start on server reboot
+pm2 startup
+
+# 6. Check if running
+pm2 status
+
+# 7. View logs
+pm2 logs r911
+
+═══════════════════════════════════════════════════════════
+
+🌐 WHAT OPENS THE WEBSITE ON HOSTING:
+═══════════════════════════════════════════════════════════
+
+On Your Computer:
+  You run: node app.js
+  → Opens in browser manually
+  → Stops when you close terminal ❌
+
+On Hosting Server:
+  PM2 runs: node startup.js
+  → Runs in background forever ✅
+  → Auto-restarts if crash ✅
+  → Auto-starts on server reboot ✅
+  → Nginx/Apache forwards public traffic to it ✅
+
+═══════════════════════════════════════════════════════════
+
+🔄 UPDATING YOUR APP (After Changes):
+═══════════════════════════════════════════════════════════
+
+# 1. SSH into server
+ssh user@yourdomain.com
+
+# 2. Go to app directory
+cd /path/to/your/app
+
+# 3. Stop the app
+pm2 stop r911
+
+# 4. Upload new files (via FTP/SFTP)
+# Or if using Git:
+git pull origin main
+
+# 5. Install any new dependencies
+npm install --production
+
+# 6. Restart the app
+pm2 restart r911
+
+# 7. Check logs for errors
+pm2 logs r911
+
+═══════════════════════════════════════════════════════════
+
+✅ PM2 USEFUL COMMANDS:
+═══════════════════════════════════════════════════════════
+
+pm2 list              # Show all running apps
+pm2 logs r911         # View app logs
+pm2 monit             # Monitor CPU/memory
+pm2 restart r911      # Restart app
+pm2 stop r911         # Stop app
+pm2 delete r911       # Remove from PM2
+pm2 info r911         # Detailed app info
+
+═══════════════════════════════════════════════════════════
+
+📝 PRODUCTION .env FILE:
+═══════════════════════════════════════════════════════════
+
+PORT=3000
+SESSION_SECRET=CHANGE-THIS-TO-RANDOM-SECRET
+NODE_ENV=production
+
+# Generate secure secret with:
+# node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+═══════════════════════════════════════════════════════════
+
+🔐 FIRST TIME ACCESS:
+═══════════════════════════════════════════════════════════
+
+1. Your website: https://r911.yourdomain.com
+2. Admin login: admin@r911.com / admin123
+3. Change admin password immediately!
+
+═══════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING:
+═══════════════════════════════════════════════════════════
+
+App not starting?
+  → pm2 logs r911 --err
+
+Port already in use?
+  → pm2 delete r911
+  → pm2 start startup.js --name r911
+
+Can't connect to website?
+  → Check DNS (dig r911.yourdomain.com)
+  → Check firewall (ufw status)
+  → Check Nginx/Apache config
+
+Database errors?
+  → Check instance/ folder exists
+  → Check write permissions (chmod 755 instance/)
+
+═══════════════════════════════════════════════════════════
+
+For full guide, see: DEPLOYMENT_GUIDE.md

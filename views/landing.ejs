@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R911 - Emergency Drone Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0066FF',
+                        secondary: '#00D9FF',
+                        dark: '#0A0E27',
+                        'dark-light': '#151932',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #0066FF 0%, #00D9FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gradient-bg { background: linear-gradient(135deg, #0066FF 0%, #00D9FF 100%); }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .smooth-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0, 102, 255, 0.2); }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(0, 217, 255, 0.5); } 50% { box-shadow: 0 0 40px rgba(0, 217, 255, 0.8); } }
+        .slide-up { animation: slideUp 0.6s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-dark text-white antialiased">
+<div class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-dark via-dark-light to-dark"></div>
+    <div class="absolute inset-0 opacity-20">
+        <div class="absolute top-20 left-20 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-20 w-96 h-96 bg-secondary rounded-full blur-3xl"></div>
+    </div>
+
+    <nav class="relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-helicopter text-white text-2xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold gradient-text">R 911</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/login" class="text-gray-300 hover:text-white smooth-transition px-4 py-2">Login</a>
+                    <a href="/register" class="gradient-bg px-6 py-2.5 rounded-lg font-medium hover:opacity-90 smooth-transition shadow-lg">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+        <div class="text-center slide-up">
+            <div class="inline-block mb-6 px-4 py-2 bg-primary bg-opacity-10 border border-primary border-opacity-30 rounded-full">
+                <span class="text-secondary text-sm font-medium">🚁 Next-Gen Emergency Response</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                Emergency Needs.<br/><span class="gradient-text">Instant Drone Response.</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-10 max-w-3xl mx-auto">
+                Get critical supplies delivered in minutes. First aid, tools, essentials—our autonomous drones deliver what you need, when you need it most.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/register" class="gradient-bg px-8 py-4 rounded-xl font-semibold text-lg hover:opacity-90 smooth-transition shadow-2xl hover-lift">
+                    Request Emergency Delivery <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+                <div class="text-center">
+                    <p class="text-4xl font-bold gradient-text">5 Min</p>
+                    <p class="text-gray-400 text-sm mt-1">Avg Delivery</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-4xl font-bold gradient-text">24/7</p>
+                    <p class="text-gray-400 text-sm mt-1">Available</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-4xl font-bold gradient-text">10km</p>
+                    <p class="text-gray-400 text-sm mt-1">Range</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="py-24 bg-dark-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">How <span class="gradient-text">R 911</span> Works</h2>
+            <p class="text-xl text-gray-400">Three simple steps to emergency relief</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass rounded-2xl p-8 hover-lift smooth-transition">
+                <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mb-6 pulse-glow">
+                    <i class="fas fa-mobile-alt text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">1. Request</h3>
+                <p class="text-gray-400">Open the app and select what you need. First aid kit, tools, chargers—we've got you covered.</p>
+            </div>
+            <div class="glass rounded-2xl p-8 hover-lift smooth-transition">
+                <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mb-6 pulse-glow">
+                    <i class="fas fa-rocket text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">2. Dispatch</h3>
+                <p class="text-gray-400">Our AI instantly dispatches the nearest drone. Real-time tracking from takeoff to delivery.</p>
+            </div>
+            <div class="glass rounded-2xl p-8 hover-lift smooth-transition">
+                <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mb-6 pulse-glow">
+                    <i class="fas fa-box-open text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">3. Receive</h3>
+                <p class="text-gray-400">Your drone arrives in minutes. Safe landing, quick pickup. Emergency solved.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-dark-light border-t border-gray-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 text-center text-gray-400 text-sm">
+        <p>&copy; 2024 R 911. All rights reserved. Emergency response reimagined.</p>
+    </div>
+</footer>
+</body>
+</html>

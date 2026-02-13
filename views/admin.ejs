@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - R911</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0066FF',
+                        secondary: '#00D9FF',
+                        dark: '#0A0E27',
+                        'dark-light': '#151932',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #0066FF 0%, #00D9FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gradient-bg { background: linear-gradient(135deg, #0066FF 0%, #00D9FF 100%); }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .smooth-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-dark text-white antialiased">
+    <nav class="bg-dark-light border-b border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                            <i class="fas fa-helicopter text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold gradient-text">R 911</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm text-gray-400"><%= user_name %></p>
+                        <p class="text-xs text-secondary">Admin</p>
+                    </div>
+                    <a href="/logout" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg smooth-transition text-sm">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+<div class="min-h-screen bg-dark py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold mb-8">Admin <span class="gradient-text">Control Center</span></h1>
+
+        <div class="grid md:grid-cols-4 gap-6 mb-8">
+            <div class="glass rounded-2xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <i class="fas fa-box text-blue-400 text-xl"></i>
+                    <span class="text-3xl font-bold gradient-text"><%= stats.total %></span>
+                </div>
+                <p class="text-gray-400 text-sm">Total Orders</p>
+            </div>
+            <div class="glass rounded-2xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <i class="fas fa-clock text-yellow-400 text-xl"></i>
+                    <span class="text-3xl font-bold text-yellow-400"><%= stats.pending %></span>
+                </div>
+                <p class="text-gray-400 text-sm">Pending</p>
+            </div>
+            <div class="glass rounded-2xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <i class="fas fa-helicopter text-purple-400 text-xl"></i>
+                    <span class="text-3xl font-bold text-purple-400"><%= stats.in_flight %></span>
+                </div>
+                <p class="text-gray-400 text-sm">In Flight</p>
+            </div>
+            <div class="glass rounded-2xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                    <span class="text-3xl font-bold text-green-400"><%= stats.delivered %></span>
+                </div>
+                <p class="text-gray-400 text-sm">Delivered</p>
+            </div>
+        </div>
+
+        <div class="glass rounded-2xl p-6">
+            <h2 class="text-2xl font-bold mb-6">All Orders</h2>
+            <% if (orders && orders.length > 0) { %>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-gray-800">
+                            <th class="text-left py-4 px-4 text-sm font-semibold text-gray-400">ID</th>
+                            <th class="text-left py-4 px-4 text-sm font-semibold text-gray-400">Customer</th>
+                            <th class="text-left py-4 px-4 text-sm font-semibold text-gray-400">Service</th>
+                            <th class="text-left py-4 px-4 text-sm font-semibold text-gray-400">Status</th>
+                            <th class="text-left py-4 px-4 text-sm font-semibold text-gray-400">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% orders.forEach(order => { %>
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4 px-4 font-bold text-primary">#<%= order.id %></td>
+                            <td class="py-4 px-4"><%= order.full_name %></td>
+                            <td class="py-4 px-4"><%= order.service_type.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) %></td>
+                            <td class="py-4 px-4 capitalize"><%= order.status %></td>
+                            <td class="py-4 px-4">
+                                <% if (order.status === 'pending') { %>
+                                <button onclick="updateStatus(<%= order.id %>, 'dispatched')" class="px-3 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded-lg text-xs hover:bg-opacity-30 smooth-transition">Dispatch</button>
+                                <% } else if (order.status === 'dispatched') { %>
+                                <button onclick="updateStatus(<%= order.id %>, 'in_flight')" class="px-3 py-1 bg-purple-500 bg-opacity-20 text-purple-400 rounded-lg text-xs hover:bg-opacity-30 smooth-transition">In Flight</button>
+                                <% } else if (order.status === 'in_flight') { %>
+                                <button onclick="updateStatus(<%= order.id %>, 'delivered')" class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 rounded-lg text-xs hover:bg-opacity-30 smooth-transition">Delivered</button>
+                                <% } else { %>
+                                <span class="text-xs text-gray-500">Complete</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+            <% } else { %>
+            <p class="text-center text-gray-400 py-12">No orders yet</p>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateStatus(orderId, newStatus) {
+    if (!confirm(`Update order #${orderId} to ${newStatus}?`)) return;
+    fetch(`/admin/update-order/${orderId}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ status: newStatus })
+    }).then(() => location.reload());
+}
+</script>
+</body>
+</html>
